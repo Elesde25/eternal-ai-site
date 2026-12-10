@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './styles.css';
 import './hero.css';
+import './hero-buttons.css';
 import './sections.css';
 import './responsive.css';
 
