@@ -1,3 +1,303 @@
+/* Capabilities --------------------------------------------- */
+
+.caps {
+  background: var(--ink);
+  border-top: 1px solid var(--line-soft);
+}
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+.cap-card {
+  position: relative;
+  background: var(--ink);
+  padding: clamp(26px, 2.8vw, 40px);
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background 0.5s var(--ease);
+}
+.cap-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(224, 174, 117, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.cap-card:hover::before {
+  opacity: 1;
+}
+.cap-num {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.cap-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 1.9vw, 1.7rem);
+  letter-spacing: -0.005em;
+  margin: 26px 0 12px;
+  transition: color 0.4s var(--ease);
+}
+.cap-card p {
+  color: var(--bone-dim);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 34ch;
+}
+.cap-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: auto 0 0;
+  padding-top: 26px;
+}
+.cap-tags li {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.cap-arrow {
+  position: absolute;
+  top: clamp(22px, 2.6vw, 32px);
+  right: clamp(22px, 2.6vw, 32px);
+  font-size: 15px;
+  color: var(--gold);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+}
+.cap-card:hover .cap-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* Manifesto ------------------------------------------------ */
+
+.manifesto {
+  padding: clamp(80px, 9vw, 132px) 0;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(70% 100% at 30% 50%, rgba(224, 174, 117, 0.07), transparent 70%),
+    var(--ink-2);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.manifesto-inner {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: clamp(28px, 6vw, 90px);
+  align-items: center;
+}
+.manifesto-ring {
+  display: flex;
+  justify-content: center;
+}
+.ring-cta {
+  position: relative;
+  display: block;
+  width: min(100%, 380px);
+  border-radius: 50%;
+  transition: transform 0.6s var(--ease);
+}
+.ring-cta:hover {
+  transform: translateY(-3px);
+}
+.ring-cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 10px;
+}
+.ring-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ring-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 0.8s var(--ease), color 0.4s var(--ease);
+}
+.ring-cta:hover .ring-core {
+  transform: rotate(180deg) scale(1.1);
+}
+.ring-cta:hover .ring-dash {
+  stroke: rgba(224, 174, 117, 0.55);
+}
+.ring-cta:hover .ring-text {
+  fill: var(--bone-dim);
+}
+.ring-spin {
+  transform-origin: 200px 200px;
+  animation: spin 42s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-text {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.26em;
+  fill: var(--bone-faint);
+  text-transform: uppercase;
+}
+.ring-solid {
+  stroke: rgba(243, 237, 227, 0.09);
+  stroke-width: 1;
+}
+.ring-dash {
+  stroke: rgba(224, 174, 117, 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+.ring-inf {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform-origin: 200px 200px;
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+.ring-cta {
+  transition: transform 0.6s var(--ease);
+}
+.manifesto-quote {
+  border: 0;
+  padding: 0;
+}
+.manifesto-quote p {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.6vw, 3.9rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.manifesto-quote footer {
+  max-width: 52ch;
+  color: var(--bone-dim);
+  font-size: 15px;
+  line-height: 1.75;
+  padding-left: 20px;
+  border-left: 1px solid var(--gold);
+}
+
+/* Price ---------------------------------------------------- */
+
+.price {
+  background: var(--ink-2);
+  border-top: 1px solid var(--line-soft);
+}
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.2vw, 30px);
+}
+.price-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(243, 237, 227, 0.05),
+    rgba(243, 237, 227, 0.008)
+  );
+  transition: border-color 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.price-card:hover {
+  border-color: rgba(224, 174, 117, 0.4);
+  transform: translateY(-2px);
+}
+.price-card.optional {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 174, 117, 0.055),
+    rgba(243, 237, 227, 0.006)
+  );
+}
+.price-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.price-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  letter-spacing: -0.01em;
+}
+.price-tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+.price-card.optional .price-tag {
+  color: var(--gold);
+}
+.price-num {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 6.4vw, 5.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  margin: clamp(18px, 2vw, 26px) 0 0;
+}
+.price-num sup {
+  font-size: 0.38em;
+  vertical-align: 0.82em;
+  margin-right: 2px;
+  color: var(--gold);
+}
+.price-num small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+  margin-left: 12px;
+}
 .price-list {
   list-style: none;
   padding: 0;
