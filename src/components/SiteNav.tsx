@@ -24,10 +24,13 @@ export default function SiteNav() {
             Approach
           </a>
           <a href="#method" onClick={() => setMenuOpen(false)}>
-            Method
+            How it works
           </a>
           <a href="#capabilities" onClick={() => setMenuOpen(false)}>
-            What we do
+            What you get
+          </a>
+          <a href="#price" onClick={() => setMenuOpen(false)}>
+            Price
           </a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>
             Contact

@@ -9,12 +9,12 @@ export default function Approach() {
             <span className="num">01</span> The honest part
           </p>
           <h2 className="h2" data-reveal style={{ transitionDelay: '60ms' }}>
-            Most business sites <em>go stale.</em>
+            A site is easy to launch. <em>Hard to keep.</em>
           </h2>
           <p className="lede" data-reveal style={{ transitionDelay: '120ms' }}>
-            A site launches. Everyone is proud of it. Then the person who built it moves
-            on, the work changes, and the site slowly starts telling the wrong story. We
-            have watched it happen often enough to build against it.
+            We have watched the same three things go wrong, often enough to build against
+            them. They are never the fault of the business. They are what happens when a
+            site is made once and then left alone.
           </p>
         </div>
 
@@ -35,8 +35,8 @@ export default function Approach() {
 
         <div className="approach-statement" data-reveal>
           <p>
-            So we do the opposite:
-            <em> we build the site, then we stay to keep it current.</em>
+            So we build the site once, properly, and hand you the keys.
+            <em> If you want us to keep it fresh, we do that too.</em>
           </p>
         </div>
       </div>

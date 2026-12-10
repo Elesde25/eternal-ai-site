@@ -10,13 +10,14 @@ export default function SiteFooter() {
             <p>
               Eternity AI Group
               <br />
-              <span>Websites, built and kept fresh.</span>
+              <span>One site, built once, yours to keep.</span>
             </p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <a href="#approach">Approach</a>
-            <a href="#method">Method</a>
-            <a href="#capabilities">What we do</a>
+            <a href="#method">How it works</a>
+            <a href="#capabilities">What you get</a>
+            <a href="#price">Price</a>
             <a href="#contact">Contact</a>
           </nav>
           <div className="footer-meta">
@@ -31,7 +32,7 @@ export default function SiteFooter() {
 
         <div className="footer-base">
           <span>© 2026 Eternity AI Group</span>
-          <span>Designed, built and kept by us.</span>
+          <span>Designed and built by us.</span>
         </div>
       </div>
     </footer>

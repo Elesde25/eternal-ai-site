@@ -1,28 +1,32 @@
 export const TICKER = [
-  'New websites',
-  'Redesigns',
-  'Care plans',
-  'Content updates',
-  'Hosting',
-  'Page speed',
-  'Forms that work',
-  'Search basics',
+  'One flat price',
+  'Up to six pages',
+  'Written with you',
+  'Built by hand',
+  'Yours to keep',
+  'Fast on a phone',
+  'Forms that arrive',
+  'Upkeep, if you want it',
 ];
+
+// Six copies per row: one row is always wider than the screen, so the loop
+// never shows a gap between the last word and the first.
+export const TICKER_RUN = Array.from({ length: 6 }).flatMap(() => TICKER);
 
 export const PROBLEMS = [
   {
     n: '01',
-    title: 'Live, then forgotten.',
-    body: 'The site ships with launch energy. A year later the team page is wrong, the prices are old, the contact form is broken and nobody has the login.',
+    title: 'Nobody can change it.',
+    body: 'The site ships. Then the person who built it moves on, and nobody left knows how to swap a photo or fix a price. So the page stays as it was, wrong.',
   },
   {
     n: '02',
-    title: 'Every small change is a new quote.',
-    body: 'The agency leaves after the invoice. A new photo, a new service page, a typo: each one becomes a project, a meeting and a three-week wait.',
+    title: 'Every small change is a new invoice.',
+    body: 'One new photo, one new page, one typo. Each one becomes a meeting, a quote and a three-week wait. Most people give up and live with the old page.',
   },
   {
     n: '03',
-    title: 'Slow, dated, quietly losing work.',
-    body: 'People look you up before they call. If the site loads slowly, breaks on a phone or looks five years old, the deal is lost before the first meeting.',
+    title: 'It looks fine on the laptop.',
+    body: 'Your customer opens it on a phone, on a weak signal, with one hand. If it loads slowly or slides sideways, they are gone before they read a word.',
   },
 ];
