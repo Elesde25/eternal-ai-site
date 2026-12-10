@@ -49,8 +49,19 @@
   .manifesto-ring {
     justify-content: flex-start;
   }
-  .ring-svg {
+  .ring-cta {
     width: min(70%, 300px);
+  }
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .hero-offer {
+    justify-self: start;
+    width: min(100%, 420px);
+  }
+  .price-grid {
+    grid-template-columns: 1fr;
   }
   .footer-top {
     grid-template-columns: 1fr 1fr;
@@ -74,8 +85,9 @@
       ),
       linear-gradient(to bottom, rgba(8, 9, 11, 0.55), transparent 30%, var(--ink));
   }
-  .hero-canvas {
-    opacity: 0.72;
+  .hero-glow {
+    opacity: 0.8;
+    background: radial-gradient(90% 54% at 50% 84%, rgba(224, 174, 117, 0.12), transparent 72%);
   }
   .problem-grid {
     grid-template-columns: 1fr;
@@ -105,7 +117,7 @@
   .ring-solid {
     display: none;
   }
-  .ring-svg {
+  .ring-cta {
     width: min(86%, 340px);
   }
   .ring-dash {
