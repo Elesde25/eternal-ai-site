@@ -43,8 +43,7 @@ export default function Hero() {
           </div>
 
           <p className="hero-note">
-            $1,500 one time · Files and code are yours · Upkeep $500 a month, only if you
-            want it
+            $1,500 one time · Code and files yours · Upkeep optional, $500 a month
           </p>
         </div>
 

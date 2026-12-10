@@ -51,7 +51,9 @@ export default function Pricing() {
 
         <p className="price-num">
           <sup>$</sup>500
-          <small>a month</small>
+          <small style={{ display: 'block', marginLeft: 0, marginTop: '12px' }}>
+            a month
+          </small>
         </p>
 
         <ul className="price-list">
