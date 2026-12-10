@@ -5,6 +5,8 @@ import './styles.css';
 import './hero.css';
 import './hero-buttons.css';
 import './sections.css';
+import './sections-b.css';
+import './sections-c.css';
 import './responsive.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
