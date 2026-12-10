@@ -21,15 +21,15 @@ export default function Contact() {
       <div className="wrap contact-grid">
         <div className="contact-copy">
           <p className="label" data-reveal>
-            <span className="num">04</span> Contact
+            <span className="num">05</span> Contact
           </p>
           <h2 className="h2 big" data-reveal style={{ transitionDelay: '60ms' }}>
             Send us your address. <em>We will look.</em>
           </h2>
           <p className="lede" data-reveal style={{ transitionDelay: '120ms' }}>
-            Give us your current site, or the site you wish you had. You get a short reply
-            within two working days: what we would change, what it costs, and whether a new
-            build or a monthly care plan fits better.
+            Send the site you have, or the one you wish you had. You get a short reply
+            within two working days: what we would change, what it costs, and what happens
+            next. No call needed unless you want one.
           </p>
 
           <a className="contact-mail" href={`mailto:${EMAIL}`} data-reveal>
@@ -48,7 +48,9 @@ export default function Contact() {
             <input id="company" name="company" type="text" autoComplete="organization" />
           </div>
           <div className="field">
-            <label htmlFor="message">What do you need? A new site, a redesign, or upkeep.</label>
+            <label htmlFor="message">
+              What do you need? A new site, or upkeep on the one you have.
+            </label>
             <textarea id="message" name="message" rows={4} required />
           </div>
           <button className="btn btn-solid wide" type="submit">

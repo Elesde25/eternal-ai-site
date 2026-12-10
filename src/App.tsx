@@ -4,10 +4,11 @@ import Hero from './components/Hero';
 import Approach from './components/Approach';
 import Method from './components/Method';
 import Capabilities from './components/Capabilities';
+import Pricing from './components/Pricing';
 import Manifesto from './components/Manifesto';
 import Contact from './components/Contact';
 import SiteFooter from './components/SiteFooter';
-import { TICKER } from './content';
+import { TICKER_RUN } from './content';
 
 export default function App() {
   useEffect(() => {
@@ -38,12 +39,13 @@ export default function App() {
       <main id="main">
         <Hero />
 
+        {/* ── Ticker ─────────────────────────────────────────── */}
         <div className="ticker" aria-hidden="true">
           <div className="ticker-track">
             {[0, 1].map((dup) => (
               <div className="ticker-row" key={dup}>
-                {TICKER.map((t) => (
-                  <span key={t + dup}>
+                {TICKER_RUN.map((t, i) => (
+                  <span key={`${dup}-${i}`}>
                     {t}
                     <i>✦</i>
                   </span>
@@ -55,31 +57,56 @@ export default function App() {
 
         <Approach />
 
+        {/* ── Method ─────────────────────────────────────────── */}
         <section className="section method" id="method">
           <div className="wrap">
             <div className="sec-head tight">
               <p className="label" data-reveal>
-                <span className="num">02</span> The method
+                <span className="num">02</span> How it works
               </p>
               <h2 className="h2" data-reveal style={{ transitionDelay: '60ms' }}>
-                Four moves, <em>one outcome.</em>
+                From the first call <em>to the handover.</em>
               </h2>
             </div>
             <Method />
           </div>
         </section>
 
+        {/* ── What you get ───────────────────────────────────── */}
         <section className="section caps" id="capabilities">
           <div className="wrap">
             <div className="sec-head tight">
               <p className="label" data-reveal>
-                <span className="num">03</span> What we do
+                <span className="num">03</span> What you get
               </p>
               <h2 className="h2" data-reveal style={{ transitionDelay: '60ms' }}>
-                Websites, <em>and the upkeep.</em>
+                Everything in <em>the one price.</em>
               </h2>
             </div>
             <Capabilities />
+          </div>
+        </section>
+
+        {/* ── Price ──────────────────────────────────────────── */}
+        <section className="section price" id="price">
+          <div className="wrap">
+            <div className="sec-head tight">
+              <p className="label" data-reveal>
+                <span className="num">04</span> The price
+              </p>
+              <h2 className="h2" data-reveal style={{ transitionDelay: '60ms' }}>
+                One price, <em>paid once.</em>
+              </h2>
+              <p className="lede" data-reveal style={{ transitionDelay: '120ms' }}>
+                You pay for the site one time. Upkeep is a separate choice, made after the
+                site is live, and you can say no. Either way, the site is yours.
+              </p>
+            </div>
+            <Pricing />
+            <p className="price-note">
+              You host the site yourself; any host works and we will tell you which one we
+              would pick. Hosting usually costs a few dollars a month, paid to the host.
+            </p>
           </div>
         </section>
 
