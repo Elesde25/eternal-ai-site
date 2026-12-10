@@ -12,7 +12,8 @@
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: slide 48s linear infinite;
+  will-change: transform;
+  animation: slide 120s linear infinite;
 }
 .ticker-row {
   display: flex;
