@@ -113,10 +113,44 @@
   display: flex;
   justify-content: center;
 }
-.ring-svg {
+.ring-cta {
+  position: relative;
+  display: block;
   width: min(100%, 380px);
+  border-radius: 50%;
+  transition: transform 0.6s var(--ease);
+}
+.ring-cta:hover {
+  transform: translateY(-3px);
+}
+.ring-cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 10px;
+}
+.ring-svg {
+  width: 100%;
   height: auto;
   overflow: visible;
+}
+.ring-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  line-height: 1;
+  color: var(--gold);
+  transition: transform 0.8s var(--ease), color 0.4s var(--ease);
+}
+.ring-cta:hover .ring-core {
+  transform: rotate(180deg) scale(1.1);
+}
+.ring-cta:hover .ring-dash {
+  stroke: rgba(224, 174, 117, 0.55);
+}
+.ring-cta:hover .ring-text {
+  fill: var(--bone-dim);
 }
 .ring-spin {
   transform-origin: 200px 200px;
@@ -162,6 +196,15 @@
     transform: scale(1.12);
   }
 }
+
+/* Price card touches: a soft gold edge on hover, nothing that moves. */
+.price-card {
+  transition: border-color 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.price-card:hover {
+  border-color: rgba(224, 174, 117, 0.4);
+  transform: translateY(-2px);
+}
 .manifesto-quote {
   border: 0;
   padding: 0;
@@ -181,4 +224,103 @@
   line-height: 1.75;
   padding-left: 20px;
   border-left: 1px solid var(--gold);
+}
+
+/* Price ---------------------------------------------------- */
+
+.price {
+  background: var(--ink-2);
+  border-top: 1px solid var(--line-soft);
+}
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.2vw, 30px);
+}
+.price-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(243, 237, 227, 0.05),
+    rgba(243, 237, 227, 0.008)
+  );
+}
+.price-card.optional {
+  background: linear-gradient(
+    180deg,
+    rgba(224, 174, 117, 0.055),
+    rgba(243, 237, 227, 0.006)
+  );
+}
+.price-card header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.price-card h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  letter-spacing: -0.01em;
+}
+.price-tag {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+.price-card.optional .price-tag {
+  color: var(--gold);
+}
+.price-num {
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 6.4vw, 5.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  margin: clamp(18px, 2vw, 26px) 0 0;
+}
+.price-num sup {
+  font-size: 0.38em;
+  vertical-align: 0.82em;
+  margin-right: 2px;
+  color: var(--gold);
+}
+.price-num small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+  margin-left: 12px;
+}
+.price-list {
+  list-style: none;
+  padding: 0;
+  margin: clamp(18px, 2.2vw, 26px) 0 clamp(24px, 3vw, 34px);
+}
+.price-list li {
+  padding: 11px 0;
+  border-top: 1px solid var(--line-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--bone-dim);
+}
+.price-list li:first-child {
+  border-top: 1px solid var(--line);
+}
+.price-card .btn {
+  margin-top: auto;
+}
+.price-note {
+  margin-top: clamp(20px, 2.4vw, 30px);
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--bone-faint);
 }
