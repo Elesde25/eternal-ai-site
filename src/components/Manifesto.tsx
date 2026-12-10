@@ -10,8 +10,8 @@ function Ring() {
       </defs>
       <g className="ring-spin">
         <text className="ring-text">
-          <textPath href="#ringPath" startOffset="22%">
-            ETERNITY AI GROUP ✦ KEPT FRESH ✦
+          <textPath href="#ringPath" startOffset="18%">
+            START A PROJECT ✦ TELL US ABOUT YOUR SITE ✦
           </textPath>
         </text>
       </g>
@@ -30,17 +30,26 @@ export default function Manifesto() {
     <section className="manifesto">
       <div className="wrap manifesto-inner">
         <div className="manifesto-ring" data-reveal>
-          <Ring />
+          <a
+            className="ring-cta"
+            href="#contact"
+            aria-label="Start a project with Eternity AI Group"
+          >
+            <Ring />
+            <span className="ring-core" aria-hidden="true">
+              ∞
+            </span>
+          </a>
         </div>
+
         <blockquote className="manifesto-quote" data-reveal>
           <p>
-            A good site is not a one-off. <em>It is a habit.</em>
+            The best website is the one <em>you can still change next year.</em>
           </p>
           <footer>
-            Eternity AI Group is a small studio that builds websites and looks after them.
-            We take fewer projects than we are offered, we answer within two working days,
-            and we keep every site we build on a monthly care plan — so it never drifts out
-            of date.
+            Eternity AI Group is a small studio. We build one site at a time, we hand over
+            the files, and we stay on only if you ask us to. Write to us and a person
+            answers, usually the same day.
           </footer>
         </blockquote>
       </div>
